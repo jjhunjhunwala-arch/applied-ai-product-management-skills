@@ -4,6 +4,15 @@
 
 A reusable AI skill designed to transform business requirements into structured, actionable and testable Agile user stories.
 
+## AI product management skills portfolio
+
+| Skill | Version | Documentation | Download |
+| --- | --- | --- | --- |
+| User Story Generator | 1.2 | This README | [SKILL.md](./SKILL.md) |
+| User Story Sizing Expert | 1.1 | [README](./user-story-sizing-expert/README.md) | [SKILL.md](./user-story-sizing-expert/SKILL.md) |
+
+Use the generator to create and refine user stories, then the sizing expert to assess estimation readiness, relative size, uncertainty and decomposition. All estimates and stories require human review.
+
 ## Business problem
 
 Business requirements are often scattered across stakeholder meetings, feature requests and supporting documents. Converting these into consistent, development-ready draft user stories requires significant manual effort.
