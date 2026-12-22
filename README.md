@@ -1,2 +1,70 @@
-# userstorygenerator
-Convert English-language business requirements, feature requests, stakeholder feedback, meeting notes, transcripts, and accessible audio/video recordings into Agile user stories, Given/When/Then acceptance criteria, and traceable QA scenarios. Use when drafting, splitting, or reviewing product backlog stories, especially for enterprise products.
+# User Story Generator
+
+**Version 1.2**
+
+A reusable AI skill designed to transform business requirements into structured, actionable and testable Agile user stories.
+
+## Business problem
+
+Business requirements are often scattered across stakeholder meetings, feature requests and supporting documents. Converting these into consistent, development-ready draft user stories requires significant manual effort.
+
+## Skill capabilities
+
+- Extract business requirements from structured and unstructured inputs.
+- Analyse meeting transcripts and accessible audio/video recordings.
+- Identify ambiguities and ask clarifying questions.
+- Generate Agile user stories.
+- Create Given/When/Then acceptance criteria.
+- Identify edge cases and non-functional requirements.
+- Generate traceable QA test scenarios.
+- Evaluate user stories using INVEST principles.
+- Maintain traceability to source requirements.
+
+## Target audience
+
+- Product Managers
+- Business Analysts
+- Product Owners
+- Software Development Teams
+- QA Specialists
+
+## How to use
+
+Download the [SKILL.md](./SKILL.md) file and use it with a compatible AI platform that supports skills.
+
+Example prompt:
+
+> Convert the attached business requirements or meeting transcript into advanced user stories with Given/When/Then acceptance criteria and QA scenarios.
+
+## Human oversight
+
+All generated user stories are drafts and require stakeholder, technical and QA validation before implementation.
+
+## Testing
+
+The skill has been tested using fictional enterprise scenarios, including:
+
+- HR policy chatbot
+- Employee annual leave balance
+- IT support ticket self-service
+- Stakeholder meeting transcript
+
+Direct audio/video processing depends on platform capabilities and has not yet been independently tested.
+
+## Development approach
+
+The skill was developed through an iterative AI workflow:
+
+1. Define the purpose.
+2. Identify inputs and outputs.
+3. Create reusable skill instructions.
+4. Test using realistic business scenarios.
+5. Evaluate and refine based on findings.
+
+## Changelog
+
+- **v1.2:** Added meeting transcripts and audio/video recording support.
+- **v1.1:** Improved clarification, traceability and quality assurance.
+- **v1.0:** Initial skill development.
+
+Developed using AI-assisted product discovery, iterative testing and human review.
