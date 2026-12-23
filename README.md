@@ -11,8 +11,9 @@ A reusable AI skill designed to transform business requirements into structured,
 | User Story Generator | 1.2 | This README | [SKILL.md](./SKILL.md) |
 | User Story Sizing Expert | 1.1 | [README](./user-story-sizing-expert/README.md) | [SKILL.md](./user-story-sizing-expert/SKILL.md) |
 | Sprint Planner | 1.2 | [README](./sprint-planner/README.md) | [SKILL.md](./sprint-planner/SKILL.md) |
+| Sprint Review & Delivery Insights Expert | 1.1 | [README](./sprint-review-delivery-insights-expert/README.md) | [SKILL.md](./sprint-review-delivery-insights-expert/SKILL.md) |
 
-Use the generator to create and refine user stories, then the sizing expert to assess estimation readiness, relative size, uncertainty and decomposition. Use the Sprint Planner to turn the estimated backlog into a capacity-validated draft sprint forecast. All estimates, stories and sprint forecasts require human review.
+Use the generator to create and refine user stories, then the sizing expert to assess estimation readiness, relative size, uncertainty and decomposition. Use the Sprint Planner to turn the estimated backlog into a capacity-validated draft sprint forecast. Use the Sprint Review & Delivery Insights Expert to assess actual delivery, quality, value and capacity, and feed validated improvements into future sizing and planning. All stories, estimates, forecasts and reviews require human review.
 
 ## Business problem
 
@@ -54,6 +55,7 @@ Business requirements are often scattered across stakeholder meetings, feature r
 | Generate stories | Use User Story Generator. Convert my attached requirements into Advanced user stories with Given/When/Then criteria. Ask blocking clarification questions first. |
 | Size stories | Use User Story Sizing Expert. Apply our team estimation scale, INVEST and CREDIT. Ask about blockers before sizing and propose safe story splits. |
 | Plan a sprint | Use Sprint Planner. Guide me through the sprint calendar, team roles, allocations, holidays, leave and contingency. Confirm my calculated capacity before creating a forecast. |
+| Review a sprint | Use Sprint Review & Delivery Insights Expert. Compare the original forecast with actual delivery and evidence, clarify missing inputs, and produce metrics, improvement actions and REVIEW validation. |
 
 See each skill's README for more complete prompts, input templates, expected outputs and tailoring options.
 
