@@ -10,7 +10,7 @@ Sprint reviews can overstate completed work, compare inconsistent measurements o
 
 ## Portfolio workflow
 
-1. [User Story Generator](../SKILL.md) — requirements and acceptance criteria.
+1. [User Story Generator](../user-story-generator/SKILL.md) — requirements and acceptance criteria.
 2. [User Story Sizing Expert](../user-story-sizing-expert/SKILL.md) — readiness, relative sizing and decomposition.
 3. [Sprint Planner](../sprint-planner/SKILL.md) — prioritised, capacity-validated forecast.
 4. [Sprint Review & Delivery Insights Expert](./SKILL.md) — actual delivery, outcome evidence and improvement actions feeding the next planning cycle.
