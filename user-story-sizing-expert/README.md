@@ -52,9 +52,56 @@ Each factor is assessed as Low, Medium, High or Unknown, with supporting evidenc
 2. Install/import it using the supported skill functionality of your chosen AI platform, or provide it as instructions in a compatible environment.
 3. Invoke the skill with a user story, acceptance criteria, technical context, estimation method and historical reference stories if available.
 
-Example:
+### Input checklist
 
-> Use the User Story Sizing Expert to assess these user stories using our T-shirt scale. Check INVEST readiness, clarify blocking gaps, assess CREDIT factors, recommend provisional sizes with confidence and compare the stories. Propose smaller stories where appropriate and identify what our delivery team must validate.
+| Input | What to provide |
+| --- | --- |
+| Story and acceptance criteria | Existing IDs, persona, capability, benefit, testable criteria |
+| Method and scale | T-shirt, Fibonacci, modified Fibonacci or team-defined scale |
+| Reference stories | Same team's relevant historical estimates and scope, if available |
+| Team threshold | Maximum preferred size in the same estimation unit |
+| Implementation context | Existing capabilities, integrations, dependencies, constraints, security and QA obligations |
+| Definition of Done | Agreed delivery, review, testing and deployment scope |
+
+### Copy-ready example prompts
+
+**1. Size a backlog using T-shirt sizing**
+
+```text
+Use the User Story Sizing Expert to assess these user stories using our T-shirt scale XS, S, M, L, XL. Check INVEST readiness, ask blocking questions before sizing affected stories, and assess CREDIT factors. Recommend provisional sizes, ranges and confidence. Compare the stories, propose smaller slices where appropriate and identify what the delivery team must validate.
+```
+
+**2. Use a Fibonacci scale with calibration**
+
+```text
+Use User Story Sizing Expert to estimate my backlog using our Fibonacci scale 1, 2, 3, 5, 8, 13. Our preferred maximum is 8 points. Compare each story with the attached approved reference stories from our team and preserve their IDs. Explain any significant differences and flag stories that should be split. Do not convert story points into time.
+```
+
+**3. Assess an unclear or oversized story**
+
+```text
+Use User Story Sizing Expert to evaluate US-003. Start with INVEST and the blocking clarification checkpoint. Determine whether existing functionality can be reused or requires enhancement. If scope or feasibility is too uncertain, mark it Not Estimated and propose a timeboxed investigation with exit criteria for team approval. Preserve mandatory security and testing in every suggested usable slice.
+```
+
+**4. Re-estimate after a technical spike**
+
+```text
+Reassess the previous estimate for US-003 using these approved spike findings. Keep the same estimation scale and reference anchors. Explain what changed in complexity, uncertainty, dependencies, integration and testing, and recommend a revised provisional size, range and confidence. Identify changes to story splits and any remaining blockers.
+```
+
+### How to tailor this skill
+
+| Need | How to customise during a run |
+| --- | --- |
+| Another scale | Provide the ordered scale, its anchors and same-unit preferred maximum |
+| Team calibration | Provide completed/estimated reference stories from the same team; explain relevant DoD differences |
+| Specialist effort | Specify infrastructure, security, data or architecture involvement and whether it is hands-on work or a review dependency |
+| Additional quality factors | Ask the skill to consider domain-specific compliance, privacy, accessibility or operational readiness within relevant CREDIT factors |
+| Shorter output | Ask for a comparative table, retaining blocking gaps, rationale, risk and provisional status |
+
+Do not turn CREDIT ratings into a numeric points formula, compare point counts across teams, or convert incompatible units without an agreed basis. A maximum of 8 points cannot be used as a T-shirt threshold without an approved mapping. Missing team reference stories produce generic, uncalibrated estimates.
+
+For permanent changes, edit sections 1 (method/scale), 3 (CREDIT), 4–5 (sizing/decomposition), or 6 (output), as appropriate. Preserve the blocking readiness checkpoint and quality gate. Follow the [shared skill maintenance and testing guide](../README.md#customise-and-improve-your-own-copy-of-any-skill). Test with an adequately specified story, an underspecified story and a scale mismatch or oversized story before using the revision.
 
 The skill can also accept the output of a User Story Generator. It does not require a specific backlog system or external integration.
 
