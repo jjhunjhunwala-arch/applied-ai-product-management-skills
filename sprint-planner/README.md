@@ -1,6 +1,6 @@
 # Sprint Planner
 
-**Version 1.1** | AI-assisted Agile delivery planning
+**Version 1.2** | AI-assisted Agile delivery planning
 
 A reusable AI skill for creating realistic, goal-oriented, capacity-validated sprint or iteration forecasts from estimated user stories and prioritised backlogs.
 
@@ -14,7 +14,8 @@ Sprint planning often overestimates delivery capacity, overlooks role-specific c
 - Apply a blocking clarification checkpoint and INVEST readiness assessment.
 - Rank backlog items using RICE or WSJF with consistent inputs and scales.
 - Preserve approved estimates; never silently convert T-shirt sizes or points to time.
-- Account for role-specific availability, BAU, contingency and remaining carryover effort.
+- Guide users through capacity entry: sprint dates, location-specific public holidays, work patterns, allocation, leave, BAU, meetings and contingency.
+- Account for role-specific availability, including Infrastructure Analyst and Cybersecurity Analyst, and remaining carryover effort.
 - Separate technical discovery spikes from implementation.
 - Produce conservative, balanced and feasible stretch alternatives.
 - Recommend role-based allocation, sequencing, delivery risks and mitigations.
@@ -42,9 +43,33 @@ Example invocation:
 | Backlog | Story IDs, scope, acceptance criteria/readiness, estimates and units |
 | Priorities | RICE or WSJF inputs, scales, mandatory work/deadlines |
 | Dependencies | Technical blockers, prerequisites, specialist availability |
-| Capacity | Team methodology, availability by role, leave, BAU, contingency, historical basis if relevant |
+| Capacity | Team methodology, sprint calendar, public holidays by location, work patterns and allocations, availability by role, leave, BAU, meetings, contingency, historical basis if relevant |
 | Carryover | Validated remaining scope and effort |
 | Quality | Definition of Done, Definition of Ready if used, test/release constraints |
+
+### Guided capacity entry (Version 1.2)
+
+Choose one: answer guided questions, paste/upload a completed spreadsheet or table, or provide previously approved net capacity and its included deductions.
+
+1. Enter sprint start/end dates, working days/rosters and capacity units.
+2. Confirm public holidays and shutdown dates for each work location.
+3. Enter team members by role and anonymous group, headcount, work pattern and allocation to the team. Include infrastructure and cybersecurity specialists when applicable; mark them core, shared, external reviewers or not required.
+4. Enter holidays/shutdowns, leave, BAU/on-call, meetings/other work and contingency. Specify any deductions already included. Use zero for confirmed none; blank means unknown. Do not enter personal leave reasons.
+5. Review the calculated gross-to-net capacity table and confirm or correct it before the skill creates the sprint forecast.
+
+Copy this table into the conversation or a spreadsheet (add rows for different locations, allocations or rosters):
+
+| Role / anonymous group | Headcount | Location | Work pattern / allocation % | Holiday / shutdown dates or days | Leave dates or days | BAU / on-call | Meetings / other | Contingency |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Developer | | | | | | | | |
+| QA Specialist | | | | | | | | |
+| Business Analyst | | | | | | | | |
+| Infrastructure Analyst | | | | | | | | |
+| Cybersecurity Analyst | | | | | | | | |
+
+Use consistent hours/person-days, identify whether numeric entries are per-person or totals for the role, and confirm the denominator for percentage contingency. The skill adjusts scheduled work for location and allocation, avoids overlapping deductions, and flags required specialist capacity or review availability before scheduling dependent work.
+
+Infrastructure Analyst responsibilities may include environments, connectivity, configuration, deployment and operational readiness; Cybersecurity Analyst responsibilities may include access-control review, security testing and required security approval. Adapt these responsibilities to the team's actual arrangements.
 
 ### Expected output
 
@@ -97,6 +122,21 @@ RICE inputs use reach per quarter, comparable impact values, fractional confiden
 
 The Markdown frontmatter passed structural validation. Independent AI forward tests exercised RICE and a combined carryover/reduced-capacity scenario; arithmetic was checked separately. These simulations are not proof of live integration, production readiness, planning accuracy against historical team delivery, or exhaustive support for all Agile methods.
 
+### Version 1.2 capacity and specialist forward test
+
+Fictional two-week working calendar, two developers, one QA, one BA, one infrastructure specialist at 50% allocation and one cybersecurity specialist at 25%. Location A has one simulated holiday, location B has none. One developer's leave overlaps the holiday; infrastructure has two leave days, adjusted to 50% allocation. Approved BAU and contingency are included. The calculated team capacity table is presented before the forecast and requires confirmation.
+
+| Role | Gross | Holiday | Non-overlapping leave | BAU | Contingency | Net person-days |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development | 20 | 2 | 1 | 2 | 1 | 14 |
+| QA | 10 | 1 | 1 | 1 | 1 | 6 |
+| BA | 10 | 1 | 0 | 1 | 1 | 7 |
+| Infrastructure | 5 | 0 | 1 | 0.5 | 0.5 | 3 |
+| Cybersecurity | 2.5 | 0.25 | 0 | 0.25 | 0.25 | 1.75 |
+| Total | 47.5 | 4.25 | 3 | 4.75 | 3.75 | 31.75 |
+
+Independent AI forward test and separate arithmetic check passed: no duplicate holiday/leave deduction; specialist allocations correctly applied; secure retrieval requiring 2 cybersecurity days deferred because net cybersecurity capacity is 1.75, despite overall spare capacity. Only the ready profile story is proposed after simulated confirmation. Exact specialist calendar and DoD remain human review gates. This is a simulated test, not a verified workplace holiday calendar or live resource plan.
+
 ## Human oversight
 
 Review estimate validity, readiness evidence, real team calendars, external approvals, priority scores, quality criteria and secure delivery constraints before accepting any forecast. Never treat the suggested sprint scope as a commitment. The skill does not automatically write to a delivery tool or assign people to work.
@@ -109,6 +149,7 @@ Review estimate validity, readiness evidence, real team calendars, external appr
 
 ## Changelog
 
+- **1.2:** Guided calendar-based capacity intake, public holiday and leave overlap handling, part-time/shared resource allocation, Infrastructure Analyst and Cybersecurity Analyst gates, and capacity confirmation before forecasting.
 - **1.1:** Compact intake, explicit dependency gates, validated capacity units and role bottlenecks, carryover/reforecasting, spike exit criteria, conditional stretch scope, and additional scenario testing.
 - **1.0:** Initial planning workflow, adaptive capacity, RICE/WSJF, role allocation and SPRINT validation.
 
