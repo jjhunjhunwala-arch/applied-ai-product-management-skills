@@ -31,9 +31,37 @@ Sprint planning often overestimates delivery capacity, overlooks role-specific c
 
 Download [SKILL.md](./SKILL.md) (open the file on GitHub and use its raw/download option). In a compatible skills-enabled AI platform, import or create a skill named sprint-planner using that file. The exact installation journey depends on the platform. Where skills are not supported, supply the Markdown instructions as context with your planning request.
 
-Example invocation:
+### Copy-ready example prompts
 
-> Use Sprint Planner to plan our next two-week sprint. Analyse the attached backlog and team capacity. Use WSJF, preserve the approved T-shirt estimates and independent effort estimates, ask blocking questions before forecasting, and recommend conservative, balanced and stretch plans. Complete SPRINT validation.
+**1. Guided capacity planning**
+
+```text
+Use Sprint Planner Version 1.2. Guide me through entering the sprint calendar, working days, locations, applicable public holidays and shutdowns, team roles, headcount, work patterns, allocation percentages, leave, BAU, meetings and contingency. Include Infrastructure Analyst and Cybersecurity Analyst roles. Ask only for missing material information, calculate net capacity by role and obtain my confirmation before creating a sprint forecast.
+```
+
+**2. Upload a backlog and capacity spreadsheet**
+
+```text
+Use Sprint Planner to plan our next two-week sprint using the attached backlog and capacity table. Use WSJF, preserve the approved T-shirt estimates and independent person-day estimates, identify dependencies and ask blocking questions before forecasting. Confirm that the capacity deductions are not counted twice. Recommend conservative, balanced and feasible stretch options and complete SPRINT validation.
+```
+
+**3. RICE-based planning**
+
+```text
+Use Sprint Planner with RICE prioritisation. Use the supplied reach window, impact scale, confidence and comparable effort units. Respect mandatory work and dependency readiness ahead of score-based selection. Identify candidate work for each forecast, explain deferrals, and validate the result with SPRINT.
+```
+
+**4. Reforecast after capacity or scope changes**
+
+```text
+Use Sprint Planner to reforecast our previously approved sprint. Two additional QA leave days were approved and an urgent security remediation item has been raised. Ask for the remaining effort, approved priority and any missing specialist capacity. Calculate the revised net capacity without double-counting leave or contingency, ask for approval, then identify what must move out of the sprint. Do not waive the Definition of Done.
+```
+
+**5. Tailor resources, holidays and percentages**
+
+```text
+Use Sprint Planner with our team-specific capacity model. Add a Solution Architect, UX Designer and Data Engineer. For each resource group capture location, roster, headcount, part-time work pattern, team allocation percentage and review windows. Consider national, state/territory, local and substitute public holidays, plus approved organisation shutdowns. Keep employee leave separate. Show capacity and selected workload in person-days and report role utilisation and remaining capacity as percentages of net capacity. Confirm the percentage bases and capacity table before forecasting.
+```
 
 ### Input template
 
@@ -70,6 +98,57 @@ Copy this table into the conversation or a spreadsheet (add rows for different l
 Use consistent hours/person-days, identify whether numeric entries are per-person or totals for the role, and confirm the denominator for percentage contingency. The skill adjusts scheduled work for location and allocation, avoids overlapping deductions, and flags required specialist capacity or review availability before scheduling dependent work.
 
 Infrastructure Analyst responsibilities may include environments, connectivity, configuration, deployment and operational readiness; Cybersecurity Analyst responsibilities may include access-control review, security testing and required security approval. Adapt these responsibilities to the team's actual arrangements.
+
+### Customise resources, holidays and allocation
+
+The suggested five roles are editable defaults, not a fixed limit. Add rows for any role or resource group that has different availability or responsibilities. A role can be core, shared, an external reviewer or not required for the current sprint.
+
+| Customisation | What to enter or request |
+| --- | --- |
+| Resource types | Developer, QA, BA, Infrastructure Analyst, Cybersecurity Analyst, UX Designer, Solution Architect, Data Engineer, Product Owner, vendor specialist or another role |
+| Public holiday types | National, state/territory/provincial, regional/local, observed/substitute public holidays; confirm which apply to the relevant work location and roster |
+| Other non-working time | Organisation shutdown, approved company holiday, collective closure; distinguish these from statutory public holidays |
+| Leave types | Annual, approved personal, long-service or other authorised absence; enter only dates/duration, not private reasons |
+| Work pattern | Standard week, part-time hours, compressed week, rostered days or shifts |
+| Allocation to team | Percentage of actual scheduled work for each resource/group, with review windows for shared specialists |
+| BAU and overhead | Hours/person-days or a percentage with an explicitly agreed denominator and no overlapping deductions |
+| Reporting | Hours/person-days, allocation percentage, utilisation percentage, residual capacity and role-specific bottlenecks |
+
+If looking up actual holiday dates, request official local calendar sources for the sprint dates and jurisdiction, and confirm workplace applicability. A holiday that falls outside the resource's scheduled work does not reduce capacity; overlapping holiday, leave and shutdown time must be deducted only once.
+
+#### Percentage capacity and allocation example
+
+Distinguish three percentages:
+
+- **Team allocation %:** The share of a resource's scheduled work assigned to the team.
+- **Utilisation %:** Selected work effort divided by confirmed net role capacity × 100.
+- **Remaining capacity %:** Remaining capacity divided by confirmed net role capacity × 100.
+
+Example (fictional): a cybersecurity analyst is scheduled 10 working days, allocated 50% to this team, with one holiday and one separate leave day. BAU is 0.5 allocation-adjusted days and contingency is 0.5 allocation-adjusted days.
+
+| Calculation | Person-days |
+| --- | ---: |
+| Gross scheduled days × 50% | 5 |
+| Holiday deduction × 50% | −0.5 |
+| Separate leave deduction × 50% | −0.5 |
+| BAU | −0.5 |
+| Contingency | −0.5 |
+| **Net delivery capacity** | **3** |
+| Selected effort | 2 |
+| **Remaining capacity** | **1** |
+
+Utilisation = 2 ÷ 3 × 100 = 66.7%; remaining capacity = 1 ÷ 3 × 100 = 33.3%. For zero net capacity, show utilisation as N/A and do not schedule positive effort. If work patterns vary by day or group, calculate using actual scheduled/allocated hours instead of a flat multiplier. Do not apply allocation to already-adjusted inputs twice or combine incompatible units.
+
+If using a percentage for contingency, explicitly confirm its base (for example, capacity remaining after leave, holiday and BAU deductions). Keep the underlying effort units visible alongside percentages. Percentages do not establish calendar feasibility or substitute for capacity in scarce roles.
+
+#### Permanently customise the skill
+
+1. Copy/fork SKILL.md and follow the [shared skill maintenance and testing guide](../README.md#customise-and-improve-your-own-copy-of-any-skill).
+2. To add a default resource type, edit **Section 1 — Guided capacity intake**, add a row and relevant responsibilities in **Section 2 — Readiness and dependencies**. Update role-specific demand/capacity and specialist gates where necessary.
+3. To add local holiday or non-working-time categories, edit the calendar intake and table in Section 1. Preserve the rules that only applicable scheduled time is deducted, overlaps are removed, and location/roster applicability is confirmed.
+4. To change allocation or contingency input/reporting defaults, edit the capacity intake in Section 1 and **Section 4 — Calculate usable capacity**. Specify the percentage denominator, preserve actual time units, show utilisation/residual percentages, handle zero capacity and retain the confirmation checkpoint.
+5. Update Section 6 (SPRINT) and the output template in Section 7 if your new resource or reporting requirement needs an explicit validation check.
+6. Add or revise the README prompts and test examples; record the change in the changelog. Test a normal sprint, an overlap of leave and holidays, a part-time or shared specialist and a specialist bottleneck. Verify capacity manually before accepting or sharing the new version.
 
 ### Expected output
 
