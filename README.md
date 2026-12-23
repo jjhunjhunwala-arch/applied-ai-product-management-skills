@@ -10,7 +10,7 @@ A reusable AI skill designed to transform business requirements into structured,
 | --- | --- | --- | --- |
 | User Story Generator | 1.2 | This README | [SKILL.md](./SKILL.md) |
 | User Story Sizing Expert | 1.1 | [README](./user-story-sizing-expert/README.md) | [SKILL.md](./user-story-sizing-expert/SKILL.md) |
-| Sprint Planner | 1.1 | [README](./sprint-planner/README.md) | [SKILL.md](./sprint-planner/SKILL.md) |
+| Sprint Planner | 1.2 | [README](./sprint-planner/README.md) | [SKILL.md](./sprint-planner/SKILL.md) |
 
 Use the generator to create and refine user stories, then the sizing expert to assess estimation readiness, relative size, uncertainty and decomposition. Use the Sprint Planner to turn the estimated backlog into a capacity-validated draft sprint forecast. All estimates, stories and sprint forecasts require human review.
 
