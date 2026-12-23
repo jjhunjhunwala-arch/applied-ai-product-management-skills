@@ -1,43 +1,39 @@
-# User Story Generator
+# Applied AI Product Management Skills
 
-**Version 1.2**
+**Reusable, tested and customisable AI skills for the product management lifecycle.**
 
-A reusable AI skill designed to transform business requirements into structured, actionable and testable Agile user stories.
+A practical, growing portfolio of AI-assisted workflows for product managers, business analysts, product owners and Agile delivery teams. Each skill is a self-contained Markdown instruction file, with a user guide, copy-ready prompts, customisation options, test findings and human-review safeguards.
 
-## AI product management skills portfolio
+## Skills library
 
-| Skill | Version | Documentation | Download |
-| --- | --- | --- | --- |
-| User Story Generator | 1.2 | This README | [SKILL.md](./SKILL.md) |
-| User Story Sizing Expert | 1.1 | [README](./user-story-sizing-expert/README.md) | [SKILL.md](./user-story-sizing-expert/SKILL.md) |
-| Sprint Planner | 1.2 | [README](./sprint-planner/README.md) | [SKILL.md](./sprint-planner/SKILL.md) |
-| Sprint Review & Delivery Insights Expert | 1.1 | [README](./sprint-review-delivery-insights-expert/README.md) | [SKILL.md](./sprint-review-delivery-insights-expert/SKILL.md) |
+| Skill | Version | What it helps you do | Instructions | User guide |
+| --- | --- | --- | --- | --- |
+| User Story Generator | 1.2 | Turn business requirements, meeting evidence and feedback into testable draft stories | [SKILL.md](./user-story-generator/SKILL.md) | [README](./user-story-generator/README.md) |
+| User Story Sizing Expert | 1.1 | Assess readiness, relative size, uncertainty and story splitting using INVEST and CREDIT | [SKILL.md](./user-story-sizing-expert/SKILL.md) | [README](./user-story-sizing-expert/README.md) |
+| Sprint Planner | 1.2 | Prioritise with RICE/WSJF and forecast realistic delivery using role capacity, dependencies and SPRINT | [SKILL.md](./sprint-planner/SKILL.md) | [README](./sprint-planner/README.md) |
+| Sprint Review & Delivery Insights Expert | 1.1 | Review actual delivery, product value, quality, capacity and improvement actions using REVIEW | [SKILL.md](./sprint-review-delivery-insights-expert/SKILL.md) | [README](./sprint-review-delivery-insights-expert/README.md) |
 
-Use the generator to create and refine user stories, then the sizing expert to assess estimation readiness, relative size, uncertainty and decomposition. Use the Sprint Planner to turn the estimated backlog into a capacity-validated draft sprint forecast. Use the Sprint Review & Delivery Insights Expert to assess actual delivery, quality, value and capacity, and feed validated improvements into future sizing and planning. All stories, estimates, forecasts and reviews require human review.
+## How the skills work together
 
-## Business problem
+```mermaid
+flowchart LR
+    A[Requirements and stakeholder evidence] --> B[User Story Generator]
+    B --> C[User Story Sizing Expert]
+    C --> D[Sprint Planner]
+    D --> E[Sprint Review and Delivery Insights Expert]
+    E -->|Validated learning| B
+    E -->|Refined estimates and capacity| D
+```
 
-Business requirements are often scattered across stakeholder meetings, feature requests and supporting documents. Converting these into consistent, development-ready draft user stories requires significant manual effort.
+Use each skill individually or as a workflow. The review provides evidence for future requirements, sizing and planning. Human validation is required at each handoff.
 
-## Skill capabilities
+## Why this portfolio?
 
-- Extract business requirements from structured and unstructured inputs.
-- Analyse meeting transcripts and accessible audio/video recordings.
-- Identify ambiguities and ask clarifying questions.
-- Generate Agile user stories.
-- Create Given/When/Then acceptance criteria.
-- Identify edge cases and non-functional requirements.
-- Generate traceable QA test scenarios.
-- Evaluate user stories using INVEST principles.
-- Maintain traceability to source requirements.
-
-## Target audience
-
-- Product Managers
-- Business Analysts
-- Product Owners
-- Software Development Teams
-- QA Specialists
+- **Practical:** Built around repeatable enterprise product management tasks.
+- **Evidence-based:** Each skill clarifies material gaps and labels assumptions and uncertainty.
+- **Adaptable:** Team-specific methods, roles, calendars, estimates and reporting preferences can be supplied.
+- **Reusable:** Markdown instructions can be used in compatible skill-enabled AI environments, or as context where native skills are unavailable.
+- **Transparent:** Each skill records fictional scenario tests, limitations and human review requirements rather than claiming real-world production validation.
 
 ## Getting started with any skill
 
@@ -59,53 +55,26 @@ Business requirements are often scattered across stakeholder meetings, feature r
 
 See each skill's README for more complete prompts, input templates, expected outputs and tailoring options.
 
-## User Story Generator: input checklist
-
-| Input | Examples |
-| --- | --- |
-| Business need | Feature request, problem, desired workflow |
-| Users and objective | Persona, intended business outcome |
-| Rules and constraints | Eligibility, permissions, privacy, accessibility, policy |
-| Sources | English requirement documents, stakeholder responses, meeting notes, transcripts or accessible authorised recordings |
-| Desired output | Summary, Standard or Advanced (default); existing requirement/story IDs if refining |
-
-### Example prompts
-
-**1. Generate a new backlog**
+## Repository structure
 
 ```text
-Use User Story Generator to convert the attached business requirements into Advanced user stories. Identify the intended users and business objective. Ask blocking clarification questions before generating. Include Given/When/Then acceptance criteria, edge cases, non-functional requirements, traceable QA scenarios and INVEST checks. Label confirmed requirements, proposed behaviours and open questions separately.
+README.md
+LICENSE
+user-story-generator/
+  SKILL.md
+  README.md
+user-story-sizing-expert/
+  SKILL.md
+  README.md
+sprint-planner/
+  SKILL.md
+  README.md
+sprint-review-delivery-insights-expert/
+  SKILL.md
+  README.md
 ```
 
-**2. Generate from meetings**
-
-```text
-Use User Story Generator to analyse my approved English meeting transcript or accessible recording. Distinguish confirmed decisions from suggestions, identify conflicting requirements and cite source sections or timestamps where available. If the media is inaccessible, ask me for a transcript. Clarify blocking gaps before generating Advanced stories and traceable QA scenarios.
-```
-
-**3. Refine or split an existing story**
-
-```text
-Use User Story Generator to refine US-003 from the attached backlog. Keep original IDs and requirement links, preserve mandatory access, privacy and security controls, and propose smaller valuable vertical slices. Identify confirmed and proposed criteria separately. Ask blocking questions before changing scope.
-```
-
-**4. Change the output detail**
-
-```text
-Use User Story Generator in Summary mode for our refinement meeting. Keep story IDs, user stories, key Given/When/Then criteria, clarification, traceability and material open questions. Do not drop confirmed requirements or safety controls.
-```
-
-### How to tailor the generator
-
-| Change for this run | What to tell the skill |
-| --- | --- |
-| Output depth | Summary, Standard or Advanced |
-| Domain | Supply the product, personas, rules and approved source material |
-| IDs or tracking | Supply existing IDs and request a specific ID prefix for new items while preserving existing IDs |
-| QA emphasis | Request accessibility, security, failure or boundary scenarios as applicable |
-| Prioritisation | Supply stakeholder-confirmed priorities; do not invent a priority |
-
-English-only processing, Given/When/Then acceptance criteria, the blocking checkpoint, source traceability and human review are intentional guardrails. For a permanent alternative output template or workflow default, follow the maintenance process below.
+Each folder contains a reusable skill and its complete user documentation. See the respective READMEs for input templates, examples and scenario results.
 
 ## Customise and improve your own copy of any skill
 
@@ -133,35 +102,24 @@ Review my attached SKILL.md and README.md. Propose a minimal versioned revision 
 
 For a detailed resource, holiday and percentage allocation customisation guide, see the [Sprint Planner README](./sprint-planner/README.md). For estimation methods and calibration, see the [User Story Sizing Expert README](./user-story-sizing-expert/README.md).
 
-## Human oversight
+## Quality and human oversight
 
-All generated user stories are drafts and require stakeholder, technical and QA validation before implementation.
+All generated requirements, estimates, forecasts and review recommendations are drafts, not approved commitments. Review stakeholder requirements, technical scope, security, privacy, resource availability, testing evidence, metrics and decisions before using outputs. Share only data you are authorised to supply; do not publish confidential enterprise or personal information.
 
-## Testing
-
-The skill has been tested using fictional enterprise scenarios, including:
-
-- HR policy chatbot
-- Employee annual leave balance
-- IT support ticket self-service
-- Stakeholder meeting transcript
-
-Direct audio/video processing depends on platform capabilities and has not yet been independently tested.
+The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. CREDIT, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
 
 ## Development approach
 
-The skill was developed through an iterative AI workflow:
+1. Define the business purpose.
+2. Agree inputs, outputs and guardrails.
+3. Write reusable skill instructions.
+4. Test with realistic and incomplete-data scenarios.
+5. Evaluate findings, refine, validate and document the release.
 
-1. Define the purpose.
-2. Identify inputs and outputs.
-3. Create reusable skill instructions.
-4. Test using realistic business scenarios.
-5. Evaluate and refine based on findings.
+## Portfolio roadmap
 
-## Changelog
+Potential future additions include retrospective facilitation, product roadmaps, business cases, AI use case evaluation, AI governance and product performance analysis. These are planned ideas, not currently published skills.
 
-- **v1.2:** Added meeting transcripts and audio/video recording support.
-- **v1.1:** Improved clarification, traceability and quality assurance.
-- **v1.0:** Initial skill development.
+## Licence
 
-Developed using AI-assisted product discovery, iterative testing and human review.
+See the existing [GPL-3.0 licence](./LICENSE). Developed using AI-assisted product discovery, iterative testing and human review.
