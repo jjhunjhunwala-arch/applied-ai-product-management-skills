@@ -23,7 +23,7 @@ Sprint planning often overestimates delivery capacity, overlooks role-specific c
 
 ## Place in the portfolio
 
-1. [User Story Generator](../SKILL.md): transform requirements into testable draft user stories.
+1. [User Story Generator](../user-story-generator/SKILL.md): transform requirements into testable draft user stories.
 2. [User Story Sizing Expert](../user-story-sizing-expert/SKILL.md): assess readiness, estimate size and propose story splits.
 3. [Sprint Planner](./SKILL.md): prioritise and forecast a feasible sprint.
 
