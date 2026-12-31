@@ -140,7 +140,7 @@ For a single run, put your preferences in your prompt. For permanent changes, fo
 
 ## Test evidence and limitations
 
-**23/23 reproducible calculator test methods passed**, plus independent AI-assisted workflow tests for the incomplete and ambiguous investment cases, weighted evaluation, post-implementation actuals, shared costs, duplicate benefits and all seven downstream checkpoints. The complete technical [TEST-REPORT.md](TEST-REPORT.md) includes inputs, expected outcomes, defects addressed, calculation results and test boundaries.
+**23/23 reproducible calculator test methods passed**. A separate independent calculator recheck exercised 83 CLI invocations (64 valid, 19 expected rejects) and passed 1,580 Decimal/expected-status assertions. Independent AI-assisted workflow tests were also performed for the incomplete and ambiguous investment cases, weighted evaluation, post-implementation actuals, shared costs, duplicate benefits and all seven downstream checkpoints. The complete technical [TEST-REPORT.md](TEST-REPORT.md) includes inputs, expected outcomes, defects addressed, calculation results and test boundaries.
 
 | Selected synthetic result | Do minimum | Full chatbot |
 | --- | ---: | ---: |
