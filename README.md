@@ -8,6 +8,7 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 
 | Skill | Version | What it helps you do | Instructions | User guide |
 | --- | --- | --- | --- | --- |
+| Product Roadmap & Strategy Expert | 1.1 | Develop evidence-led strategies, six roadmap views, scenarios, benefits and ROADMAP validation | [SKILL.md](./product-roadmap-strategy-expert/SKILL.md) | [README](./product-roadmap-strategy-expert/README.md) |
 | Stakeholder & Requirements Analysis Expert | 1.1 | Reconcile stakeholder evidence, validate requirements using TRACE and prepare story handover | [SKILL.md](./stakeholder-requirements-analysis-expert/SKILL.md) | [README](./stakeholder-requirements-analysis-expert/README.md) |
 | User Story Generator | 1.2 | Turn business requirements, meeting evidence and feedback into testable draft stories | [SKILL.md](./user-story-generator/SKILL.md) | [README](./user-story-generator/README.md) |
 | User Story Sizing Expert | 1.1 | Assess readiness, relative size, uncertainty and story splitting using INVEST and CREDIT | [SKILL.md](./user-story-sizing-expert/SKILL.md) | [README](./user-story-sizing-expert/README.md) |
@@ -19,6 +20,7 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 
 ```mermaid
 flowchart LR
+    R[Product Roadmap and Strategy Expert] --> F[Stakeholder and Requirements Analysis Expert]
     A[Requirements and stakeholder evidence] --> F[Stakeholder and Requirements Analysis Expert]
     F --> B[User Story Generator]
     B --> C[User Story Sizing Expert]
@@ -28,6 +30,7 @@ flowchart LR
     E -->|Validated learning| B
     E -->|Refined estimates and capacity| D
     E -->|Outcome evidence and reprioritisation| P
+    E -->|Validated outcomes and strategy review| R
 ```
 
 Use each skill individually or as a workflow. The review provides evidence for future requirements, sizing and planning. Human validation is required at each handoff.
@@ -53,6 +56,7 @@ Use each skill individually or as a workflow. The review provides evidence for f
 
 | Goal | Example prompt (copy and adapt) |
 | --- | --- |
+| Build a product strategy and roadmap | Use Product Roadmap & Strategy Expert. Guide me through strategic intake, outcomes, roadmap views, gates, scenarios, resources, measures and ROADMAP validation. |
 | Analyse requirements | Use Stakeholder & Requirements Analysis Expert. Combine my authorised evidence, identify conflicts, ask blocking questions, apply TRACE and prepare a requirements handover. |
 | Generate stories | Use User Story Generator. Convert my attached requirements into Advanced user stories with Given/When/Then criteria. Ask blocking clarification questions first. |
 | Size stories | Use User Story Sizing Expert. Apply our team estimation scale, INVEST and CREDIT. Ask about blockers before sizing and propose safe story splits. |
@@ -67,6 +71,9 @@ See each skill's README for more complete prompts, input templates, expected out
 ```text
 README.md
 LICENSE
+product-roadmap-strategy-expert/
+  SKILL.md
+  README.md
 stakeholder-requirements-analysis-expert/
   SKILL.md
   README.md
@@ -119,7 +126,7 @@ For a detailed resource, holiday and percentage allocation customisation guide, 
 
 All generated requirements, estimates, forecasts and review recommendations are drafts, not approved commitments. Review stakeholder requirements, technical scope, security, privacy, resource availability, testing evidence, metrics and decisions before using outputs. Share only data you are authorised to supply; do not publish confidential enterprise or personal information.
 
-The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. TRACE, CREDIT, VALUE, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
+The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. ROADMAP, TRACE, CREDIT, VALUE, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
 
 ## Development approach
 
@@ -131,7 +138,7 @@ The skills have been iteratively refined and exercised with fictional enterprise
 
 ## Portfolio roadmap
 
-Potential future additions include retrospective facilitation, product roadmaps, business cases, AI use case evaluation, AI governance and product performance analysis. These are planned ideas, not currently published skills.
+Potential future additions include retrospective facilitation, business cases, AI use case evaluation, AI governance and product performance analysis. These are planned ideas, not currently published skills.
 
 ## Licence
 
