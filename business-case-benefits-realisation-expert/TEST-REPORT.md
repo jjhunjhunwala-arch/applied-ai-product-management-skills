@@ -8,6 +8,8 @@ From the skill folder, run `python3 scripts/test_financial_model.py` (Python 3.9
 
 **23/23 automated test methods passed**, including multiple subcases and independent Decimal PV calculations, covering ROI, NPV, BCR, IRR, undiscounted and discounted payback, lifecycle TCO, cost-effectiveness, scenarios, one-way sensitivity, break-even, switching, missing/invalid inputs, cash-only boundary, incompatible bases/horizons, and CLI error handling. Skill metadata validation also passed.
 
+A separate agent independently rechecked the final calculator: **83 CLI invocations (64 valid outputs, 19 expected error outputs), 1,580 independent Decimal and expected-status assertions passed.** Baseline reruns were identical and the revised payback crossing, near-zero residual, temporary crossing and large-later-flow cases were verified. Calculator SHA-256: `246d309d4ffc560bb1007918283dd76cc104abf2e0db81db31b06b38834236e2`.
+
 Two findings resolved before release:
 - Invalid IRR bounds are now rejected even for all-zero or no-sign-change flows. Bounded IRR is numerical, not certification of all global roots.
 - At exact discounted break-even, tiny float residuals could change the payback crossing. Payback uses a scale-aware tolerance through the current period (eight floating point ulps of cumulative absolute flows); labels near-zero thresholds explicitly rather than claiming definite recovery. Added zero-threshold and later large-flow regression tests. Nonconventional near-tangent/close roots still require external verification.
@@ -48,7 +50,7 @@ Cash classifications unknown: only economic model is supported. All-cost-cash/no
 
 Switch C against B: C monthly gross volume 292.54, C initial cost 52,270.28, or a common 10.8132% discount rate (each varied separately, other assumptions fixed). Verified NPV equality; conservative scenario reverses the base ranking. C's higher base NPV does not override gates or affordability; B's higher ROI/BCR does not make it comparable in scope or implementation approved. Full secure retrieval stays blocked; no investment decision.
 
-Independent checks of multiple IRRs (−100,230,−132: 10% and 20%), a tangent root (−100,200,−100: approximately 0%, nonconventional candidate), negative return, no root in range, no sign change and all-zero flows. The skill withholds causal/eligibility claims and uses comparable NPV when IRR is ambiguous.
+Independent checks of multiple IRRs (−100,230,−132: 10% and 20%), a tangent root (−100,200,−100: approximately 0%, nonconventional candidate), negative return, no root in range, no sign change and all-zero flows. Additional exact double-root fixture (−100,220,−121) returned two extremely close numerical candidates around 10%, flagged ambiguous. Near-tangent fixture (−100,220,−121.000000000001) has no mathematical real root but returned a provisional numerical candidate with negligible residual, flagged nonconventional and requiring verification. Do not interpret that candidate as an actual or unique IRR. The skill withholds causal/eligibility claims and uses comparable NPV when IRR is ambiguous.
 
 ## 3. Independent functional workflow scenarios
 
