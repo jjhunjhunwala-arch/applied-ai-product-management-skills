@@ -8,6 +8,7 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 
 | Skill | Version | What it helps you do | Instructions | User guide |
 | --- | --- | --- | --- | --- |
+| Business Case & Benefits Realisation Expert | 1.1 | Evaluate investment options, lifecycle value, sensitivity, benefits realisation and BENEFIT validation | [SKILL.md](./business-case-benefits-realisation-expert/SKILL.md) | [README](./business-case-benefits-realisation-expert/README.md) |
 | Product Roadmap & Strategy Expert | 1.1 | Develop evidence-led strategies, six roadmap views, scenarios, benefits and ROADMAP validation | [SKILL.md](./product-roadmap-strategy-expert/SKILL.md) | [README](./product-roadmap-strategy-expert/README.md) |
 | Stakeholder & Requirements Analysis Expert | 1.1 | Reconcile stakeholder evidence, validate requirements using TRACE and prepare story handover | [SKILL.md](./stakeholder-requirements-analysis-expert/SKILL.md) | [README](./stakeholder-requirements-analysis-expert/README.md) |
 | User Story Generator | 1.2 | Turn business requirements, meeting evidence and feedback into testable draft stories | [SKILL.md](./user-story-generator/SKILL.md) | [README](./user-story-generator/README.md) |
@@ -20,7 +21,8 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 
 ```mermaid
 flowchart LR
-    R[Product Roadmap and Strategy Expert] --> F[Stakeholder and Requirements Analysis Expert]
+    BC[Business Case and Benefits Realisation Expert] <-->|Options, strategy, outcomes| R[Product Roadmap and Strategy Expert]
+    R --> F[Stakeholder and Requirements Analysis Expert]
     A[Requirements and stakeholder evidence] --> F[Stakeholder and Requirements Analysis Expert]
     F --> B[User Story Generator]
     B --> C[User Story Sizing Expert]
@@ -31,9 +33,10 @@ flowchart LR
     E -->|Refined estimates and capacity| D
     E -->|Outcome evidence and reprioritisation| P
     E -->|Validated outcomes and strategy review| R
+    E -->|Verified benefit and cost evidence| BC
 ```
 
-Use each skill individually or as a workflow. The review provides evidence for future requirements, sizing and planning. Human validation is required at each handoff.
+Use each skill individually or as a workflow. Business case evaluation connects strategy to investment decisions and benefits measurement. The review provides evidence for future requirements, sizing, planning and benefits reviews. Human validation is required at each handoff.
 
 ## Why this portfolio?
 
@@ -46,7 +49,7 @@ Use each skill individually or as a workflow. The review provides evidence for f
 ## Getting started with any skill
 
 1. Select the skill in the portfolio table and open its SKILL.md.
-2. Download the Markdown file using GitHub's raw/download option. Keep its name as SKILL.md.
+2. Download the Markdown file using GitHub's raw/download option. Keep its name as SKILL.md. For skills with helper scripts, download the whole skill folder and preserve its structure (the Business Case skill includes a deterministic Python calculator).
 3. Import it into an AI platform that supports skills, following that platform's installation instructions. If it does not support skills, attach or paste the instructions into a new conversation alongside your approved input. Available capabilities vary by platform.
 4. Invoke the skill by name using one of the example prompts below or in the relevant README.
 5. Answer blocking clarification questions. Review the draft and its quality checks before using it in a real backlog.
@@ -56,6 +59,7 @@ Use each skill individually or as a workflow. The review provides evidence for f
 
 | Goal | Example prompt (copy and adapt) |
 | --- | --- |
+| Build a business case and benefits plan | Use Business Case & Benefits Realisation Expert. Guide me through financial intake, eligibility gates, cash versus economic value, options, scenarios, benefit ownership and BENEFIT validation. Ask blocking questions first. |
 | Build a product strategy and roadmap | Use Product Roadmap & Strategy Expert. Guide me through strategic intake, outcomes, roadmap views, gates, scenarios, resources, measures and ROADMAP validation. |
 | Analyse requirements | Use Stakeholder & Requirements Analysis Expert. Combine my authorised evidence, identify conflicts, ask blocking questions, apply TRACE and prepare a requirements handover. |
 | Generate stories | Use User Story Generator. Convert my attached requirements into Advanced user stories with Given/When/Then criteria. Ask blocking clarification questions first. |
@@ -71,6 +75,13 @@ See each skill's README for more complete prompts, input templates, expected out
 ```text
 README.md
 LICENSE
+business-case-benefits-realisation-expert/
+  SKILL.md
+  README.md
+  TEST-REPORT.md
+  scripts/
+    financial_model.py
+    test_financial_model.py
 product-roadmap-strategy-expert/
   SKILL.md
   README.md
@@ -124,9 +135,9 @@ For a detailed resource, holiday and percentage allocation customisation guide, 
 
 ## Quality and human oversight
 
-All generated requirements, estimates, forecasts and review recommendations are drafts, not approved commitments. Review stakeholder requirements, technical scope, security, privacy, resource availability, testing evidence, metrics and decisions before using outputs. Share only data you are authorised to supply; do not publish confidential enterprise or personal information.
+All generated business cases, investment recommendations, requirements, estimates, forecasts and review recommendations are drafts, not approved commitments. Distinguish modelled noncash value from realised cash savings and seek authorised finance review. Review stakeholder requirements, technical scope, security, privacy, resource availability, testing evidence, metrics and decisions before using outputs. Share only data you are authorised to supply; do not publish confidential enterprise or personal information.
 
-The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. ROADMAP, TRACE, CREDIT, VALUE, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
+The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. BENEFIT, ROADMAP, TRACE, CREDIT, VALUE, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
 
 ## Development approach
 
@@ -138,7 +149,7 @@ The skills have been iteratively refined and exercised with fictional enterprise
 
 ## Portfolio roadmap
 
-Potential future additions include retrospective facilitation, business cases, AI use case evaluation, AI governance and product performance analysis. These are planned ideas, not currently published skills.
+Potential future additions include retrospective facilitation, AI use case evaluation, AI governance and product performance analysis. These are planned ideas, not currently published skills.
 
 ## Licence
 
