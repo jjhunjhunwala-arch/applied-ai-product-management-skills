@@ -11,6 +11,7 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 | Stakeholder & Requirements Analysis Expert | 1.1 | Reconcile stakeholder evidence, validate requirements using TRACE and prepare story handover | [SKILL.md](./stakeholder-requirements-analysis-expert/SKILL.md) | [README](./stakeholder-requirements-analysis-expert/README.md) |
 | User Story Generator | 1.2 | Turn business requirements, meeting evidence and feedback into testable draft stories | [SKILL.md](./user-story-generator/SKILL.md) | [README](./user-story-generator/README.md) |
 | User Story Sizing Expert | 1.1 | Assess readiness, relative size, uncertainty and story splitting using INVEST and CREDIT | [SKILL.md](./user-story-sizing-expert/SKILL.md) | [README](./user-story-sizing-expert/README.md) |
+| Product Backlog Prioritisation Expert | 1.1 | Compare evidence-based priorities, mandatory work, dependencies and sensitivity using seven approaches and VALUE | [SKILL.md](./product-backlog-prioritisation-expert/SKILL.md) | [README](./product-backlog-prioritisation-expert/README.md) |
 | Sprint Planner | 1.2 | Prioritise with RICE/WSJF and forecast realistic delivery using role capacity, dependencies and SPRINT | [SKILL.md](./sprint-planner/SKILL.md) | [README](./sprint-planner/README.md) |
 | Sprint Review & Delivery Insights Expert | 1.1 | Review actual delivery, product value, quality, capacity and improvement actions using REVIEW | [SKILL.md](./sprint-review-delivery-insights-expert/SKILL.md) | [README](./sprint-review-delivery-insights-expert/README.md) |
 
@@ -21,10 +22,12 @@ flowchart LR
     A[Requirements and stakeholder evidence] --> F[Stakeholder and Requirements Analysis Expert]
     F --> B[User Story Generator]
     B --> C[User Story Sizing Expert]
-    C --> D[Sprint Planner]
+    C --> P[Product Backlog Prioritisation Expert]
+    P --> D[Sprint Planner]
     D --> E[Sprint Review and Delivery Insights Expert]
     E -->|Validated learning| B
     E -->|Refined estimates and capacity| D
+    E -->|Outcome evidence and reprioritisation| P
 ```
 
 Use each skill individually or as a workflow. The review provides evidence for future requirements, sizing and planning. Human validation is required at each handoff.
@@ -53,6 +56,7 @@ Use each skill individually or as a workflow. The review provides evidence for f
 | Analyse requirements | Use Stakeholder & Requirements Analysis Expert. Combine my authorised evidence, identify conflicts, ask blocking questions, apply TRACE and prepare a requirements handover. |
 | Generate stories | Use User Story Generator. Convert my attached requirements into Advanced user stories with Given/When/Then criteria. Ask blocking clarification questions first. |
 | Size stories | Use User Story Sizing Expert. Apply our team estimation scale, INVEST and CREDIT. Ask about blockers before sizing and propose safe story splits. |
+| Prioritise backlog | Use Product Backlog Prioritisation Expert. Recommend a framework for my horizon, confirm scoring inputs, separate mandatory work and dependencies, compare scenarios and apply VALUE. |
 | Plan a sprint | Use Sprint Planner. Guide me through the sprint calendar, team roles, allocations, holidays, leave and contingency. Confirm my calculated capacity before creating a forecast. |
 | Review a sprint | Use Sprint Review & Delivery Insights Expert. Compare the original forecast with actual delivery and evidence, clarify missing inputs, and produce metrics, improvement actions and REVIEW validation. |
 
@@ -70,6 +74,9 @@ user-story-generator/
   SKILL.md
   README.md
 user-story-sizing-expert/
+  SKILL.md
+  README.md
+product-backlog-prioritisation-expert/
   SKILL.md
   README.md
 sprint-planner/
@@ -112,7 +119,7 @@ For a detailed resource, holiday and percentage allocation customisation guide, 
 
 All generated requirements, estimates, forecasts and review recommendations are drafts, not approved commitments. Review stakeholder requirements, technical scope, security, privacy, resource availability, testing evidence, metrics and decisions before using outputs. Share only data you are authorised to supply; do not publish confidential enterprise or personal information.
 
-The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. TRACE, CREDIT, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
+The skills have been iteratively refined and exercised with fictional enterprise scenarios, including a shared HR policy chatbot case. Specific testing scope and known limitations are documented in each skill's README. They have not been validated against every team, technology or live enterprise integration. TRACE, CREDIT, VALUE, SPRINT and REVIEW are portfolio-specific qualitative checklists, not industry standards.
 
 ## Development approach
 
