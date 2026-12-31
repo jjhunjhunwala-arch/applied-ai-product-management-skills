@@ -16,6 +16,7 @@ A practical, growing portfolio of AI-assisted workflows for product managers, bu
 | Product Backlog Prioritisation Expert | 1.1 | Compare evidence-based priorities, mandatory work, dependencies and sensitivity using seven approaches and VALUE | [SKILL.md](./product-backlog-prioritisation-expert/SKILL.md) | [README](./product-backlog-prioritisation-expert/README.md) |
 | Sprint Planner | 1.2 | Prioritise with RICE/WSJF and forecast realistic delivery using role capacity, dependencies and SPRINT | [SKILL.md](./sprint-planner/SKILL.md) | [README](./sprint-planner/README.md) |
 | Sprint Review & Delivery Insights Expert | 1.1 | Review actual delivery, product value, quality, capacity and improvement actions using REVIEW | [SKILL.md](./sprint-review-delivery-insights-expert/SKILL.md) | [README](./sprint-review-delivery-insights-expert/README.md) |
+| Sprint Retrospective & Continuous Improvement Expert | 1.1 | Facilitate blameless retrospectives, verify causes, prioritise and evaluate PDCA experiments using IMPROVE | [SKILL.md](./sprint-retrospective-continuous-improvement-expert/SKILL.md) | [README](./sprint-retrospective-continuous-improvement-expert/README.md) |
 
 ## How the skills work together
 
@@ -34,9 +35,13 @@ flowchart LR
     E -->|Outcome evidence and reprioritisation| P
     E -->|Validated outcomes and strategy review| R
     E -->|Verified benefit and cost evidence| BC
+    E -->|Delivery evidence| T[Sprint Retrospective and Continuous Improvement Expert]
+    T -->|Approved improvement candidates| D
+    T -->|Evidence and reprioritisation| P
+    T -->|Measured improvement outcomes| E
 ```
 
-Use each skill individually or as a workflow. Business case evaluation connects strategy to investment decisions and benefits measurement. The review provides evidence for future requirements, sizing, planning and benefits reviews. Human validation is required at each handoff.
+Use each skill individually or as a workflow. Business case evaluation connects strategy to investment decisions and benefits measurement. The review provides evidence for future requirements, sizing, planning and benefits reviews. The retrospective uses those observations and protected team feedback to investigate ways of working, design measurable improvement experiments and feed validated learning back into the portfolio. Human validation is required at each handoff.
 
 ## Why this portfolio?
 
@@ -49,7 +54,7 @@ Use each skill individually or as a workflow. Business case evaluation connects 
 ## Getting started with any skill
 
 1. Select the skill in the portfolio table and open its SKILL.md.
-2. Download the Markdown file using GitHub's raw/download option. Keep its name as SKILL.md. For skills with helper scripts, download the whole skill folder and preserve its structure (the Business Case skill includes a deterministic Python calculator).
+2. Download the Markdown file using GitHub's raw/download option. Keep its name as SKILL.md. For skills with helper scripts, download the whole skill folder and preserve its structure (the Business Case and Sprint Retrospective skills include deterministic Python calculators).
 3. Import it into an AI platform that supports skills, following that platform's installation instructions. If it does not support skills, attach or paste the instructions into a new conversation alongside your approved input. Available capabilities vary by platform.
 4. Invoke the skill by name using one of the example prompts below or in the relevant README.
 5. Answer blocking clarification questions. Review the draft and its quality checks before using it in a real backlog.
@@ -67,6 +72,7 @@ Use each skill individually or as a workflow. Business case evaluation connects 
 | Prioritise backlog | Use Product Backlog Prioritisation Expert. Recommend a framework for my horizon, confirm scoring inputs, separate mandatory work and dependencies, compare scenarios and apply VALUE. |
 | Plan a sprint | Use Sprint Planner. Guide me through the sprint calendar, team roles, allocations, holidays, leave and contingency. Confirm my calculated capacity before creating a forecast. |
 | Review a sprint | Use Sprint Review & Delivery Insights Expert. Compare the original forecast with actual delivery and evidence, clarify missing inputs, and produce metrics, improvement actions and REVIEW validation. |
+| Run a retrospective | Use Sprint Retrospective & Continuous Improvement Expert. Guide evidence intake, protect sensitive feedback, investigate root causes, prioritise with an approved method, design PDCA experiments and apply IMPROVE. Ask blocking questions first. |
 
 See each skill's README for more complete prompts, input templates, expected outputs and tailoring options.
 
@@ -103,6 +109,15 @@ sprint-planner/
 sprint-review-delivery-insights-expert/
   SKILL.md
   README.md
+sprint-retrospective-continuous-improvement-expert/
+  SKILL.md
+  README.md
+  TEST-REPORT.md
+  references/
+    validation-and-intake.md
+  scripts/
+    score_improvements.py
+    test_score_improvements.py
 ```
 
 Each folder contains a reusable skill and its complete user documentation. See the respective READMEs for input templates, examples and scenario results.
